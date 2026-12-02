@@ -88,61 +88,65 @@
         <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
       </marker>
     </defs>
-  </svg><div id="vis-container"><h2 class="sr-only">Interactive diagram of equivalent width for a z = 0.5 Mg II absorber made of up to 20 clouds with realistic Doppler b values, on a fixed wavelength scale and fixed pixel size; the top-hat rectangle of width W grows from a fixed left edge as the absorption increases.</h2>
+  </svg><div id="vis-container"><h2 class="sr-only">Two-panel interactive diagram of equivalent width for a z = 0.5 Mg II absorber. Left panel: absorption profile from up to 20 clouds with realistic Doppler b values on a fixed velocity axis. Right panel: the top-hat equivalent of width W on a wavelength axis with the same scale.</h2>
 <div style="overflow-x:auto">
-<div style="width:680px;min-width:680px;margin:0 auto">
-<svg width="680" height="420" viewBox="0 0 680 420" style="display:block">
+<div style="width:680px;min-width:680px;margin:0 auto;box-sizing:border-box">
+<svg width="680" height="410" viewBox="0 0 680 410" style="display:block">
 <defs>
 <marker id="rbarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></marker>
-<clipPath id="rb-clip"><rect x="80" y="20" width="330" height="320"></rect></clipPath>
+<clipPath id="rb-clip"><rect x="80" y="20" width="320" height="312"></rect></clipPath>
+<clipPath id="rb-rclip"><rect x="450" y="20" width="212" height="312"></rect></clipPath>
 </defs>
-<line x1="70" y1="330" x2="660" y2="330" stroke="var(--t)" stroke-width="1"></line>
-<line x1="70" y1="330" x2="70" y2="60" stroke="var(--t)" stroke-width="1"></line>
-<text class="t" x="62" y="96" text-anchor="end" style="font-size:16px">1</text>
-<text class="t" x="62" y="335" text-anchor="end" style="font-size:16px">0</text>
-<text class="t" x="0" y="0" text-anchor="middle" transform="translate(36 210) rotate(-90)" style="font-size:18px">Normalized flux</text>
-<line x1="70" y1="90" x2="660" y2="90" stroke="var(--t)" stroke-width="1" stroke-dasharray="6 4"></line>
+<text class="th" x="240" y="36" text-anchor="middle" style="font-size:18px">Absorption profile</text>
+<text class="th" x="555" y="36" text-anchor="middle" style="font-size:18px">Top-hat equivalent</text>
+<text class="t" x="0" y="0" text-anchor="middle" transform="translate(30 210) rotate(-90)" style="font-size:18px">Normalized flux</text>
+<text class="t" x="72" y="96" text-anchor="end" style="font-size:15px">1</text>
+<text class="t" x="72" y="335" text-anchor="end" style="font-size:15px">0</text>
+<line x1="80" y1="330" x2="400" y2="330" stroke="var(--t)" stroke-width="1"></line>
+<line x1="80" y1="330" x2="80" y2="60" stroke="var(--t)" stroke-width="1"></line>
+<line x1="80" y1="90" x2="400" y2="90" stroke="var(--t)" stroke-width="1" stroke-dasharray="6 4"></line>
+<g id="rb-xt"></g>
 <g clip-path="url(#rb-clip)">
 <path id="rb-area" fill="#990FCE" fill-opacity="0.28" stroke="none" d=""></path>
 <g id="rb-comps"></g>
-<path id="rb-prof" fill="none" stroke="var(--text-primary)" stroke-width="2" d="M80 90 L410 90"></path>
+<path id="rb-prof" fill="none" stroke="var(--text-primary)" stroke-width="2" d="M80 90 L400 90"></path>
 <g id="rb-ticks"></g>
 </g>
-<rect id="rb-rect" x="440" y="90" width="80" height="240" fill="#990FCE" fill-opacity="0.28" stroke="#990FCE" stroke-width="1.2"></rect>
-<text class="t" x="245" y="34" text-anchor="middle" style="font-size:16px">Absorption</text>
-<text class="t" x="245" y="54" text-anchor="middle" style="font-size:16px">line</text>
-<text class="t" x="550" y="34" text-anchor="middle" style="font-size:16px">Top-hat</text>
-<text class="t" x="550" y="54" text-anchor="middle" style="font-size:16px">equivalent</text>
-<line id="rb-bar" x1="441" y1="350" x2="519" y2="350" stroke="var(--p)" stroke-width="1.5" marker-start="url(#rbarrow)" marker-end="url(#rbarrow)"></line>
-<text id="rb-wlab" class="th" x="480" y="380" text-anchor="middle" style="font-size:22px;font-style:italic">W</text>
-<line id="rb-scale" x1="90" y1="352" x2="130" y2="352" stroke="var(--t)" stroke-width="3"></line>
-<text id="rb-scalet" class="t" x="90" y="374" style="font-size:15px">1 Å</text>
-<line id="rb-vscale" x1="160" y1="352" x2="190" y2="352" stroke="#990FCE" stroke-width="3"></line>
-<text id="rb-vscalet" class="t" x="160" y="374" style="font-size:15px">50 km/s</text>
-<text class="t" x="360" y="406" text-anchor="middle" style="font-size:16px">Observed wavelength (Mg II λ2796, z = 0.5)</text>
+<text class="t" x="240" y="376" text-anchor="middle" style="font-size:16px">Velocity (km/s)</text>
+<text id="rb-conv" class="t" x="240" y="398" text-anchor="middle" style="font-size:14px;fill:var(--text-secondary)">Mg II λ2796, z = 0.5</text>
+<line x1="450" y1="330" x2="660" y2="330" stroke="var(--t)" stroke-width="1"></line>
+<line x1="450" y1="330" x2="450" y2="60" stroke="var(--t)" stroke-width="1"></line>
+<line x1="450" y1="90" x2="660" y2="90" stroke="var(--t)" stroke-width="1" stroke-dasharray="6 4"></line>
+<g id="rb-wt"></g>
+<g clip-path="url(#rb-rclip)">
+<rect id="rb-rect" x="450" y="90" width="80" height="240" fill="#990FCE" fill-opacity="0.28" stroke="#990FCE" stroke-width="1.2"></rect>
+</g>
+<line id="rb-bar" x1="451" y1="300" x2="529" y2="300" stroke="var(--p)" stroke-width="1.5" marker-start="url(#rbarrow)" marker-end="url(#rbarrow)"></line>
+<text id="rb-wlab" class="th" x="490" y="286" text-anchor="middle" style="font-size:22px;font-style:italic">W</text>
+<text class="t" x="555" y="376" text-anchor="middle" style="font-size:16px">Δλ (Å, observed)</text>
 </svg>
-<div style="display:grid;grid-template-columns:230px 1fr 150px;gap:10px 14px;align-items:center;font-size:15px;color:var(--text-secondary);margin-top:6px">
-<label for="rb-n">Kinematic complexity (clouds)</label>
-<input type="range" id="rb-n" min="1" max="20" step="1" value="8">
-<span id="rb-nv" style="text-align:right;color:var(--text-primary)"></span>
-<label for="rb-spread">Full velocity extent</label>
-<input type="range" id="rb-spread" min="0" max="400" step="5" value="150">
-<span id="rb-spreadv" style="text-align:right;color:var(--text-primary)"></span>
-<label for="rb-tau">Peak optical depth τ<sub>0</sub></label>
-<input type="range" id="rb-tau" min="-1" max="3" step="0.01" value="0.5">
-<span id="rb-tauv" style="text-align:right;color:var(--text-primary)"></span>
-<span>Axis window</span>
+<div style="display:grid;grid-template-columns:220px minmax(0,1fr) 170px;gap:10px 14px;align-items:center;font-size:15px;color:var(--text-secondary);margin-top:6px">
+<label for="rb-n" style="white-space:nowrap">Kinematic complexity (clouds)</label>
+<input type="range" id="rb-n" min="1" max="20" step="1" value="8" style="width:100%;min-width:0;margin:0">
+<span id="rb-nv" style="text-align:right;white-space:nowrap;color:var(--text-primary)"></span>
+<label for="rb-spread" style="white-space:nowrap">Full velocity extent</label>
+<input type="range" id="rb-spread" min="0" max="400" step="5" value="150" style="width:100%;min-width:0;margin:0">
+<span id="rb-spreadv" style="text-align:right;white-space:nowrap;color:var(--text-primary)"></span>
+<label for="rb-tau" style="white-space:nowrap">Peak optical depth τ<sub>0</sub></label>
+<input type="range" id="rb-tau" min="-1" max="3" step="0.01" value="0.5" style="width:100%;min-width:0;margin:0">
+<span id="rb-tauv" style="text-align:right;white-space:nowrap;color:var(--text-primary)"></span>
+<span style="white-space:nowrap">Axis window</span>
 <div id="rb-zoom" style="display:flex;gap:6px">
-<button data-w="100" style="font-size:14px">100 km/s</button>
-<button data-w="200" style="font-size:14px">200 km/s</button>
-<button data-w="500" style="font-size:14px">500 km/s</button>
+<button data-w="200" style="font-size:14px;white-space:nowrap">200 km/s</button>
+<button data-w="500" style="font-size:14px;white-space:nowrap">500 km/s</button>
+<button data-w="750" style="font-size:14px;white-space:nowrap">750 km/s</button>
 </div>
 <span></span>
 </div>
 <p style="font-size:15px;margin:12px 0 0;color:var(--text-secondary)">Cloud Doppler <i>b</i> (km/s): <span id="rb-blist" style="color:var(--text-primary)"></span></p>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px">
 <p style="font-size:17px;margin:0;color:var(--text-primary)"><i>W</i> = ∫ (1 − <i>F</i><sub>λ</sub> / <i>F</i><sub>c</sub>) dλ = <span id="rb-wv" style="font-weight:500"></span></p>
-<button id="rb-rand" style="font-size:14px">New random clouds</button>
+<button id="rb-rand" style="font-size:14px;white-space:nowrap">New random clouds</button>
 </div>
 </div>
 </div>
@@ -150,7 +154,7 @@
 (function(){
 var $=function(id){return document.getElementById(id);};
 var NS='http://www.w3.org/2000/svg';
-var Y1=90,Y0=330,PL=80,PR=410,RX=440,RMAX=665,BMIN=2,BMAX=10,NMAX=20;
+var Y1=90,Y0=330,PL=80,PR=400,RX=450,RMAX=660,BMIN=2,BMAX=10,NMAX=20,TICKH=12;
 var LOBS=2796.35*1.5, KMS=299792.458/LOBS;
 var WIN=500;
 var U=[],NF=[],BK=[];
@@ -169,7 +173,8 @@ function generate(R){
 }
 generate(rng(7));
 function fy(f){return Y0-(Y0-Y1)*f;}
-function nice(cands,pxPer,maxPx){var best=cands[0];for(var i=0;i<cands.length;i++){if(cands[i]*pxPer<=maxPx)best=cands[i];}return best;}
+function el(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var a in attrs)e.setAttribute(a,attrs[a]);if(txt!==undefined)e.textContent=txt;return e;}
+function clear(g){while(g.firstChild)g.removeChild(g.firstChild);}
 function separate(cl){
  if(cl.length<2) return;
  var mean0=0,i;
@@ -195,6 +200,24 @@ function setZoomButtons(){
   bs[i].style.color=on?'#990FCE':'';
  }
 }
+function drawAxes(S,XC){
+ var g=$('rb-xt'); clear(g);
+ var step=WIN<=200?50:100, half=WIN/2, v;
+ for(v=-Math.floor(half/step)*step;v<=half+1e-6;v+=step){
+  var x=XC+(v/KMS)*S;
+  if(x<PL-0.5||x>PR+0.5) continue;
+  g.appendChild(el('line',{x1:x.toFixed(1),x2:x.toFixed(1),y1:330,y2:336,stroke:'var(--t)','stroke-width':1}));
+  g.appendChild(el('text',{x:x.toFixed(1),y:353,'text-anchor':'middle','class':'t',style:'font-size:14px'},(v<0?'−':'')+Math.abs(v)));
+ }
+ var wg=$('rb-wt'); clear(wg);
+ var cands=[0.1,0.2,0.5,1,2],ws=cands[cands.length-1];
+ for(var i=0;i<cands.length;i++){if(cands[i]*S>=45){ws=cands[i];break;}}
+ for(var a=0;RX+a*S<=RMAX+0.5;a+=ws){
+  var xx=RX+a*S;
+  wg.appendChild(el('line',{x1:xx.toFixed(1),x2:xx.toFixed(1),y1:330,y2:336,stroke:'var(--t)','stroke-width':1}));
+  wg.appendChild(el('text',{x:xx.toFixed(1),y:353,'text-anchor':'middle','class':'t',style:'font-size:14px'},(Math.round(a*10)/10).toString()));
+ }
+}
 function draw(){
  var n=parseInt($('rb-n').value), dv=parseFloat($('rb-spread').value);
  var t0=Math.pow(10,parseFloat($('rb-tau').value));
@@ -216,6 +239,7 @@ function draw(){
  var actual=(cmax-cmin)*KMS;
  $('rb-spreadv').textContent=Math.round(actual)+' km/s ('+(actual/KMS).toFixed(2)+' Å)';
  var S=(PR-PL)/(WIN/KMS), XC=(PL+PR)/2;
+ drawAxes(S,XC);
  var smin=1e9,lo=1e9,hi=-1e9;
  for(i=0;i<n;i++){smin=Math.min(smin,cl[i].s);lo=Math.min(lo,cl[i].c-5*cl[i].s);hi=Math.max(hi,cl[i].c+5*cl[i].s);}
  var dl=smin/10,lam=[],tau=[],l,k,tt,W=0;
@@ -239,8 +263,7 @@ function draw(){
  $('rb-prof').setAttribute('d',d);
  $('rb-area').setAttribute('d',ar);
  var comps=$('rb-comps'), ticks=$('rb-ticks');
- while(comps.firstChild) comps.removeChild(comps.firstChild);
- while(ticks.firstChild) ticks.removeChild(ticks.firstChild);
+ clear(comps); clear(ticks);
  if(n>1){
   for(i=0;i<n;i++){
    var cd='';
@@ -250,35 +273,20 @@ function draw(){
     x=XC+lam[k]*S;
     cd+=(cd?' L':'M')+x.toFixed(1)+' '+fy(Math.exp(-cl[i].t*Math.exp(-u*u))).toFixed(1);
    }
-   var p=document.createElementNS(NS,'path');
-   p.setAttribute('d',cd);p.setAttribute('fill','none');p.setAttribute('stroke','#990FCE');
-   p.setAttribute('stroke-width','1');p.setAttribute('stroke-dasharray','3 3');p.setAttribute('opacity','0.7');
-   comps.appendChild(p);
+   comps.appendChild(el('path',{d:cd,fill:'none',stroke:'#990FCE','stroke-width':1,'stroke-dasharray':'3 3',opacity:0.7}));
   }
  }
  for(i=0;i<n;i++){
-  var tx=XC+cl[i].c*S, h=6+10*Math.min(1,Math.log10(1+cl[i].t)/3);
-  var tk=document.createElementNS(NS,'line');
-  tk.setAttribute('x1',tx.toFixed(1));tk.setAttribute('x2',tx.toFixed(1));
-  tk.setAttribute('y1',(84-h).toFixed(1));tk.setAttribute('y2','84');
-  tk.setAttribute('stroke','#990FCE');tk.setAttribute('stroke-width','2');
-  ticks.appendChild(tk);
+  var tx=XC+cl[i].c*S;
+  ticks.appendChild(el('line',{x1:tx.toFixed(1),x2:tx.toFixed(1),y1:84-TICKH,y2:84,stroke:'#990FCE','stroke-width':2}));
  }
  var w=W*S, off=RX+w>RMAX, wd=off?RMAX-RX:w;
- $('rb-rect').setAttribute('width',Math.max(wd,0.5).toFixed(1));
+ $('rb-rect').setAttribute('width',Math.max(w,0.5).toFixed(1));
  $('rb-bar').setAttribute('x1',(RX+1).toFixed(1));
  $('rb-bar').setAttribute('x2',(RX+Math.max(wd,2)-1).toFixed(1));
  $('rb-wlab').setAttribute('x',(RX+wd/2).toFixed(1));
- $('rb-wlab').textContent=off?'W (off scale →)':'W';
- var wa=nice([0.05,0.1,0.2,0.5,1,2,5],S,70), wpx=wa*S;
- $('rb-scale').setAttribute('x2',(90+wpx).toFixed(1));
- $('rb-scalet').textContent=wa+' Å';
- var vx=90+Math.max(wpx,40)+30;
- var vk=nice([5,10,20,50,100,200],S/KMS,70);
- $('rb-vscale').setAttribute('x1',vx.toFixed(1));
- $('rb-vscale').setAttribute('x2',(vx+vk/KMS*S).toFixed(1));
- $('rb-vscalet').setAttribute('x',vx.toFixed(1));
- $('rb-vscalet').textContent=vk+' km/s';
+ $('rb-wlab').textContent=off?'W →':'W';
+ $('rb-conv').textContent='Mg II λ2796, z = 0.5   (1 Å = '+KMS.toFixed(1)+' km/s)';
  $('rb-wv').textContent=W.toFixed(3)+' Å (observed); '+(W/1.5).toFixed(3)+' Å (rest frame)';
 }
 ['rb-n','rb-spread','rb-tau'].forEach(function(id){$(id).addEventListener('input',draw);});
